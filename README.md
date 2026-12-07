@@ -2,7 +2,7 @@
 
 Archived early VBScript utilities written while learning Windows scripting, `FileSystemObject`, and COM interfaces prior to moving into Python, PowerShell, and C/C++.
 
-> **Archive Note:** These scripts represent early experiments and rough drafts kept for historical reference rather than production or hardened tooling.
+> **Archive Note:** These scripts represent early experiments and rough drafts kept for reference rather than production or hardened tooling.
 
 ## Included Scripts
 
