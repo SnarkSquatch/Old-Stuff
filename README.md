@@ -1,29 +1,19 @@
 # Legacy Windows Automation Archive
 
-A collection of early systems administration, file-system auditing, and OS automation utilities written in VBScript and Batch. 
+Archived early VBScript utilities written while learning Windows scripting, `FileSystemObject`, and COM interfaces prior to moving into Python, PowerShell, and C/C++.
 
-This repository serves as a historical archive of early script development—focusing on raw COM API interactions, native Windows scripting interfaces, and portable local automation before moving on to modern compiled systems programming (C++/C#).
+> **Archive Note:** These scripts represent early experiments and rough drafts kept for historical reference rather than production or hardened tooling.
 
----
+## Included Scripts
 
-## Included Utilities
+### `scan` (Recursive File & Creation-Date Lister)
+- Prompts for a drive letter, walks directories recursively via `Scripting.FileSystemObject`, and writes file paths and creation timestamps to a text file on the user's Desktop (`Results.txt`, incrementing to `Results1.txt`, etc. if a file already exists).
+- **Notes / Limitations:** Requires the target output folder (`Desktop\Scan`) to exist beforehand, only wraps `GetFolder` in `On Error Resume Next`, and can be slow or hit permission errors on large/restricted trees.
 
-### 1. `ScanAll` (File System Auditor)
-* **Files:** `ScanAll.vbs`, `ScanAll.bat`
-* **Description:** A self-contained, dependency-free VBScript utility designed to recursively traverse local drives, log file paths and creation dates, and output a clean text report directly to the user's desktop.
-* **Features:**
-  * Auto-incrementing filename collision handling (`Results1.txt`, `Results2.txt`, etc.).
-  * Graceful error trapping (`On Error Resume Next`) to bypass permission-locked directories without crashing.
-  * Accompanying batch script wrapper utilizing `%~dp0` path resolution and automated UAC elevation (`-Verb RunAs`) for administrative audits.
-* *Note: A compiled standalone `.exe` iteration of this utility is maintained in a separate repository.*
+### `update` (Windows Update Agent COM Draft)
+- Uses `Microsoft.Update.Session` to search for applicable updates, prompt for EULAs via standard input, and download/install selected updates.
+- **Notes / Limitations:** Intended for `cscript.exe` console execution (`WScript.StdIn.Readline`) and contains early syntax/query bugs that need cleanup before use.
 
-### 2. `update.vbs` (WUA Orchestration Script)
-* **Files:** `update.vbs`
-* **Description:** A legacy administrative utility leveraging the native Windows Update Agent (WUA) COM interface (`Microsoft.Update.Session`) to search, filter, prompt for EULA acceptance, download, and install applicable software updates directly from a script session.
-* **Context:** Built as an exercise in low-level Windows COM object navigation and manual state management without relying on modern PowerShell module abstractions.
-
----
-
-## Usage / Disclaimer
-* **Environment:** Designed for legacy and modern Windows environments supporting `wscript.exe` and native scripting runtimes.
-* **Purpose:** Maintained strictly for archival and reference purposes.
+## Usage
+- **Environment:** Windows scripting host (`cscript.exe` / `wscript.exe`).
+- **Status:** Archived reference material only.
